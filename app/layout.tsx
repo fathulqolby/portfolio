@@ -6,9 +6,14 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
+// Absolute base for share-preview images. On Vercel the production domain is provided automatically;
+// set NEXT_PUBLIC_SITE_URL to override it (for example after adding a custom domain).
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  // Set NEXT_PUBLIC_SITE_URL to the live address (e.g. on Vercel) so share previews use absolute image URLs.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: "Fathul Qolby — AI Developer & Vibe Coder",
   description:
     "Portofolio Fathul Qolby, mahasiswa Teknik Informatika Universitas Muhammadiyah Malang yang berfokus pada pengembangan AI dan vibe coding.",
